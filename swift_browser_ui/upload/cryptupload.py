@@ -26,6 +26,7 @@ LOGGER.setLevel(os.environ.get("LOG_LEVEL", "INFO"))
 
 UPL_TIMEOUT = 32768
 
+# Must match the plain slice size used by crypt-post-upworker.js
 CHUNK_SIZE = 65536
 SEGMENT_CHUNKS = 81920
 SEGMENT_SIZE = SEGMENT_CHUNKS * CHUNK_SIZE
