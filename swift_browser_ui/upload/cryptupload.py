@@ -26,10 +26,10 @@ LOGGER.setLevel(os.environ.get("LOG_LEVEL", "INFO"))
 
 UPL_TIMEOUT = 32768
 
-# Size constants for upload data are derived from encryption schema, crypt4gh
-SEGMENT_SIZE = 5368708140
-SEGMENT_CHUNKS = 81885
-CHUNK_SIZE = 65564
+# Must match the plain slice size used by crypt-post-upworker.js
+CHUNK_SIZE = 65536
+SEGMENT_CHUNKS = 81920
+SEGMENT_SIZE = SEGMENT_CHUNKS * CHUNK_SIZE
 
 # Use an approx 10 MiB queue for each upload by default
 CRYPTUPLOAD_Q_DEPTH = int(os.environ.get("SWIFTUI_UPLOAD_RUNNER_Q_DEPTH", 160))
